@@ -128,7 +128,9 @@ function [UserRiskOutput, UserRiskLevelResults, ClinicalAlerts, DataWarnings] = 
             case 6
                 UserRiskLevelResults.(riskOutput) = UserRiskLevelResults.(riskOutput) + HeartRate_Factor;
         end
-        DataWarnings(end+1,1) = DataWarning;
+        if ~isempty(DataWarning)
+            DataWarnings(end+1,1) = DataWarning;
+        end
     end
     
     % A bunch of conditional checks on whether someone's health puts them at
